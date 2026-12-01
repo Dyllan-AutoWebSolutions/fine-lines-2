@@ -9,7 +9,7 @@
 
   var SEND_TO = { name: 'Dyllan', whatsapp: '27817290632', email: 'dyllan.awsolutions@gmail.com' };
   var CLIENT = 'Michelle';
-  var STORE_KEY = 'fl-review-v1';
+  var STORE_KEY = 'fl-review-v3'; // new key per round, so notes already sent don't come back
   var WA_MAX = 4000;   // longest pre-filled WhatsApp text (URL-encoded) before switching to copy and paste
   var MAIL_MAX = 1800; // the same for email, where some mail apps cut long links short
   var PART_CHARS = 2500; // WhatsApp cut a 4,096-character paste short (round 1), so long notes go in parts this size
@@ -46,7 +46,37 @@
   var page = find(PAGES, function (p) { return p.key === pageKey; });
   if (!page) return;
 
-  /* ---------- sections that still need Michelle's OK ---------- */
+  /* ---------- sections that still need Michelle's OK ----------
+     Only sections listed here get a button. To sign a section off, delete its line.
+     To reopen one, add its key (see the add() calls below) with the question to ask. */
+  var OPEN = {
+    'home': {
+      'salon-photos': 'Which 4 photos from the shoot would you like here?'
+    },
+    't-microneedling': {
+      'aftercare': 'Are these 4 aftercare points correct? Please change anything that does not match your own aftercare sheet. If they are right, type Yes.'
+    },
+    't-chemical-peel': {
+      'benefits': 'The top of this page says 24 hours downtime, but benefit 6 says "Little to no downtime". Which one is right?',
+      'aftercare': 'Are these 4 aftercare points correct? Please change anything that does not match your own aftercare sheet. If they are right, type Yes.'
+    },
+    't-dermaplaning': {
+      'top': 'I swapped the photo at the top. Are you happy with this one, or would you like another photo from the shoot?',
+      'benefits': 'You sent 5 benefits, so I removed the old sixth one ("No downtime"). Are these 5 the full list?'
+    },
+    't-pedicure': {
+      'top': 'Is R230 to R330 right as one price range, or would you like separate prices for gel, cutex and the Deluxe?',
+      'benefits': 'These still mention a massage and softer heels, but only the Deluxe now includes a massage. What should they say? The pedicure card on the home page also says "Relaxes body and feet".'
+    },
+    't-facial-wax-tint': {
+      'photos': 'This page has no photos yet. Which brow, lash or waxing photos can we use at the top and in this section?',
+      'faq': 'Your new questions leave out "Do I need a patch test?" (yes, at least 48 hours before the first tint). Should I put it back?'
+    },
+    'shop': {
+      'products': 'I need your final product list, with the Skin Confidence link for each product.'
+    }
+  };
+  var openHere = OPEN[pageKey] || {};
   var sections = [];
 
   function sectionOf(sel) {
@@ -55,7 +85,7 @@
   }
 
   function add(key, label, el, opts) {
-    if (!el) return;
+    if (!el || !Object.prototype.hasOwnProperty.call(openHere, key)) return; // signed off: no button
     opts = opts || {};
     var mount = opts.mount || el.querySelector(':scope > .wrap') || el;
     sections.push({
@@ -65,7 +95,7 @@
       mount: mount,
       before: opts.before || mount.firstChild,
       center: !!mount.querySelector(':scope > .section-head.center, :scope > .shop-head'),
-      hint: opts.hint || '',
+      hint: openHere[key],
       scope: opts.scope || pageKey
     });
   }
@@ -298,7 +328,7 @@
   var noteDlg = dialog('rv-note',
     '<div class="rv-eyebrow"></div>' +
     '<h2 id="rv-note-title"></h2>' +
-    '<p class="rv-help">Type the text you\'d like in this section, or tell me what to change. Happy with it as it is? Just close this.</p>' +
+    '<p class="rv-help">Please answer the question below, or type the text you\'d like here instead.</p>' +
     '<p class="rv-hint" hidden></p>' +
     '<label class="rv-label" for="rv-text">Your note</label>' +
     '<textarea id="rv-text" rows="7" placeholder="Type here"></textarea>' +
@@ -399,13 +429,13 @@
   var panel = dialog('rv-panel',
     '<div class="rv-eyebrow">Fine Lines &middot; website preview</div>' +
     '<h2 id="rv-panel-title">Your notes</h2>' +
-    '<p class="rv-help">Every section with a <span class="rv-chip">' + ICON_EDIT + 'Change this text</span> button is new. Tap it to type the text you\'d like there. The home page text you approved stays as it is.</p>' +
+    '<p class="rv-help">Every section with a <span class="rv-chip">' + ICON_EDIT + 'Please check this</span> button has one question for you. Everything else is done.</p>' +
     (storageOK ? '' : '<p class="rv-warn">This browser isn\'t saving your notes. Send them before you close this page.</p>') +
     '<h3 class="rv-h3"><span>Pages to check</span><span class="rv-opened"></span></h3>' +
     '<ul class="rv-list rv-pages"></ul>' +
     '<h3 class="rv-h3"><span>Your notes</span><span class="rv-total"></span></h3>' +
     '<ul class="rv-list rv-notes"></ul>' +
-    '<p class="rv-empty">No notes yet. Happy with everything? Send that to me and I\'ll take it as your go-ahead.</p>' +
+    '<p class="rv-empty">No answers yet.</p>' +
     '<h3 class="rv-h3"><span>Send to ' + h(SEND_TO.name) + '</span></h3>' +
     '<div class="rv-parts" hidden><p class="rv-paste">Your notes are too long for one WhatsApp message, so they are split into <b class="rv-nparts"></b> parts. Tap Part 1, press send in WhatsApp, then come back here for the next one. Each part ticks off once you have sent it.</p><ol class="rv-partlist"></ol></div>' +
     '<div class="rv-send"><a class="rv-primary rv-wa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="rv-secondary rv-mail">Send by email</a></div>' +
@@ -417,11 +447,15 @@
   var mailLink = panel.querySelector('.rv-mail');
   var outgoing = { text: '', waCopy: false, mailCopy: false };
 
+  function openTotal() {
+    return Object.keys(OPEN).reduce(function (n, k) { return n + Object.keys(OPEN[k]).length; }, 0);
+  }
+
   function message(st, notes) {
     var unopened = PAGES.filter(function (p) { return !st.visited[p.key]; });
     var out = [];
     if (!notes.length) {
-      out.push('Hi ' + SEND_TO.name + ', I\'ve been through the new website and I\'m happy with the text as it is.');
+      out.push('Hi ' + SEND_TO.name + ', I have no answers on the website yet.');
     } else {
       out.push('Hi ' + SEND_TO.name + ', here are my notes on the new website.');
       var last = '';
@@ -429,7 +463,7 @@
         if (n.page !== last) { out.push('', '*' + n.pageTitle.toUpperCase() + '*'); last = n.page; }
         out.push('', '*' + n.label + '*', n.text.trim());
       });
-      out.push('', 'Everything without a note is fine as it is.');
+      out.push('', 'Questions answered: ' + notes.length + ' of ' + openTotal());
     }
     out.push('', 'Pages opened: ' + (PAGES.length - unopened.length) + ' of ' + PAGES.length +
       (unopened.length ? ' (not opened yet: ' + unopened.map(function (p) { return p.title; }).join(', ') + ')' : ''));
@@ -476,7 +510,7 @@
       return {
         pages: g.pages,
         text: 'Hi ' + SEND_TO.name + ', my notes on the new website, part ' + (i + 1) + ' of ' + groups.length + '.\n\n' + g.body +
-          (last ? '\n\nEverything without a note is fine as it is.' + tail : '\n\n(More in part ' + (i + 2) + ')')
+          (last ? '\n\nQuestions answered: ' + notes.length + ' of ' + openTotal() + tail : '\n\n(More in part ' + (i + 2) + ')')
       };
     });
   }
@@ -599,7 +633,7 @@
   function paint(st) {
     sections.forEach(function (s) {
       var has = !!(st.notes[s.id] && st.notes[s.id].text);
-      var label = has ? 'Note saved · edit' : 'Change this text';
+      var label = has ? 'Note saved · edit' : 'Please check this';
       s.btn.classList.toggle('has-note', has);
       s.btn.innerHTML = (has ? ICON_DONE : ICON_EDIT) + '<span>' + label + '</span>';
       s.btn.setAttribute('aria-label', label + ': ' + s.label);
@@ -618,12 +652,12 @@
     var d = dialog('rv-intro',
       '<div class="rv-eyebrow">Fine Lines &middot; website preview</div>' +
       '<h2 id="rv-intro-title">' + greet + ' ' + h(CLIENT) + '</h2>' +
-      '<p class="rv-lead">This is the full website. The home page text you approved stays as it is. Everything that\'s new has this button on it:</p>' +
-      '<p><span class="rv-chip">' + ICON_EDIT + 'Change this text</span></p>' +
+      '<p class="rv-lead">Your changes are in. There are only a few things left to check. Each one has this button on it:</p>' +
+      '<p><span class="rv-chip">' + ICON_EDIT + 'Please check this</span></p>' +
       '<ol class="rv-steps">' +
         '<li>Go through each page. The list is under <b>My notes</b>, bottom right.</li>' +
-        '<li>Tap the button on any section you\'d like worded differently, and type what you want there instead.</li>' +
-        '<li>Happy with a section? Leave it.</li>' +
+        '<li>Tap the button, read the question and type your answer.</li>' +
+        '<li>Happy with it as it is? Just type Yes.</li>' +
         '<li>When you\'re done, open <b>My notes</b> and send them to me on WhatsApp.</li>' +
       '</ol>' +
       '<p class="rv-small">Your notes save on this device as you type, so you can stop and carry on later.</p>' +
