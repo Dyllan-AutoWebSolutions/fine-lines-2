@@ -71,9 +71,6 @@
     't-facial-wax-tint': {
       'photos': 'This page has no photos yet. Which brow, lash or waxing photos can we use at the top and in this section?',
       'faq': 'Your new questions leave out "Do I need a patch test?" (yes, at least 48 hours before the first tint). Should I put it back?'
-    },
-    'shop': {
-      'products': 'I need your final product list, with the Skin Confidence link for each product.'
     }
   };
   var openHere = OPEN[pageKey] || {};

@@ -2,7 +2,6 @@
    Load before js/main.js so the booking modal, menu and reveal hook onto the rendered markup. */
 
 var WA = 'https://wa.me/27712562703?text=';
-var SHOP_URL = 'https://skinconfidence.co.za/?sc=230984738';
 var TBC = '<span class="tbc">TBC</span>';
 
 function wa(text) { return WA + encodeURIComponent(text); }
@@ -52,7 +51,6 @@ var TREATMENTS = [
       ['Soothing & LED Light Therapy', 'After microneedling, soothing and hydrating skincare is applied to comfort and support the skin. We then incorporate LED Light Therapy to help calm the skin and support the post-treatment recovery process.'],
       ['Aftercare Guidance', 'We explain how to care for your skin at home, which products to avoid and what to expect during recovery.']
     ],
-    products: ['Serra Restore Cream', 'Restorative Balm', 'Barrier Repair Cream', 'RFM Stem Cell Serum'],
     aftercare: [
       'Expect redness, similar to mild sunburn, for 24 to 48 hours.',
       'No make-up for 24 hours, and avoid the gym, sauna and swimming for 48 hours.',
@@ -102,7 +100,6 @@ var TREATMENTS = [
       ['Soothing & LED Light Therapy', 'After the chemical peel treatment, soothing and hydrating skincare is applied to comfort and support the skin. We then incorporate LED Light Therapy to help calm the skin and support the post-treatment recovery process.'],
       ['Aftercare Guidance', 'Before you leave, we\'ll explain exactly how to care for your skin at home, which products to avoid, the importance of daily SPF and what to expect during the skin renewal process.']
     ],
-    products: ['Helase 50 Sun Cream', 'Serra Restore Cream', 'Nourish Revitalise Cream'],
     aftercare: [
       'Light flaking can happen for a few days. Let it shed and don\'t pick.',
       'Use a gentle cleanser and moisturiser only for the first few days.',
@@ -150,7 +147,6 @@ var TREATMENTS = [
       ['LED Light Therapy', 'Following dermaplaning, we incorporate LED Light Therapy to help soothe the skin and support its natural recovery process.'],
       ['Soothing & Hydration', 'Suitable hydrating and soothing skincare products are applied to nourish and comfort your freshly exfoliated skin.']
     ],
-    products: ['Helase 50 Sun Cream', 'Serra Cleansing Gel', 'Serra Restore Cream', 'Corrective HA Plus'],
     aftercare: [
       'Apply broad-spectrum SPF 30&ndash;50 every day.',
       'Avoid direct sun exposure.',
@@ -259,52 +255,38 @@ var TREATMENTS = [
   }
 ];
 
-/* ---------- products (sample line-up: swap for Michelle's picks + product links) ---------- */
-/* Michelle's own picks (review round 1) come first; the rest are still samples. */
+/* ---------- products ----------
+   Final line-up from the "Fine Lines Product List" page (2026-12-01), in list order.
+   link: path on Skin Confidence (productUrl adds Michelle's affiliate code)
+   pages: 'home' and/or treatment slugs. Every product shows on the shop page. */
 var PRODUCTS = [
-  { range: 'Lamelle Correctives', name: 'Corrective Vita C Lipid Serum', desc: 'A vitamin C serum that brightens dull skin and helps protect it from daily environmental stress.', step: 'Treat', concerns: ['Pigmentation', 'Anti-ageing'], best: true },
-  { range: 'Lamelle Serra', name: 'Serra Restore Cream', desc: 'A soothing cream that calms and restores sensitive or freshly treated skin.', step: 'Hydrate', concerns: ['Sensitive', 'Hydration'], best: true },
-  { range: 'Lamelle Clarity', name: 'Clarity Active Cleanse', desc: 'A cleanser for oily and breakout-prone skin that helps keep pores clear.', step: 'Cleanse', concerns: ['Acne'], best: true },
-  { range: 'Lamelle Helase', name: 'Helase 50 Sun Cream', desc: 'Daily SPF 50 protection. The one product every skin needs.', step: 'Protect', concerns: ['Pigmentation', 'Anti-ageing', 'Acne', 'Sensitive', 'Hydration'], best: true },
-  { range: 'Lamelle', name: 'Restorative Balm', desc: 'A rich balm that comforts and protects the skin while it recovers after a treatment.', step: 'Hydrate', concerns: ['Sensitive'] },
-  { range: 'Lamelle Dermaheal', name: 'Barrier Repair Cream', desc: 'Soothes and restores the skin barrier after treatments.', step: 'Hydrate', concerns: ['Sensitive', 'Hydration'] },
-  { range: 'Lamelle', name: 'RFM Stem Cell Serum', desc: 'A serum that supports skin repair and renewal between treatments.', step: 'Treat', concerns: ['Anti-ageing'] },
-  { range: 'Lamelle', name: 'Nourish Revitalise Cream', desc: 'A nourishing moisturiser that helps keep skin soft and comfortable.', step: 'Hydrate', concerns: ['Hydration'] },
-  { range: 'Lamelle Serra', name: 'Serra Cleansing Gel', desc: 'A gentle cleansing gel for sensitive skin.', step: 'Cleanse', concerns: ['Sensitive'] },
-  { range: 'Lamelle Correctives', name: 'Corrective HA Plus', desc: 'A hyaluronic acid product that helps keep skin hydrated.', step: 'Treat', concerns: ['Hydration'] },
-  { range: 'Lamelle Clarity', name: 'Clarity Active Serum', desc: 'A targeted serum to calm breakouts and keep pores clear.', step: 'Treat', concerns: ['Acne'] },
-  { range: 'Lamelle Clarity', name: 'Clarity Oil-Free Moisturiser', desc: 'Lightweight hydration that won\'t clog pores.', step: 'Hydrate', concerns: ['Acne'] },
-  { range: 'Lamelle Brightening', name: 'Brightening Cleanser', desc: 'A gentle cleanser for skin prone to pigmentation.', step: 'Cleanse', concerns: ['Pigmentation'] },
-  { range: 'Lamelle Brightening', name: 'Brightening Serum', desc: 'Targets uneven tone and dark spots for a brighter complexion.', step: 'Treat', concerns: ['Pigmentation'] },
-  { range: 'Lamelle Brightening', name: 'Brightening Night Cream', desc: 'Works overnight to even out skin tone.', step: 'Hydrate', concerns: ['Pigmentation'] },
-  { range: 'Lamelle Ollin', name: 'Ollin Firming Serum', desc: 'Supports firmness and softens the look of fine lines.', step: 'Treat', concerns: ['Anti-ageing'] },
-  { range: 'Lamelle Ollin', name: 'Ollin Day Cream', desc: 'A rich daily moisturiser for mature skin.', step: 'Hydrate', concerns: ['Anti-ageing', 'Hydration'] },
-  { range: 'Lamelle Ollin', name: 'Ollin Eye Cream', desc: 'Hydrates and smooths the delicate eye area.', step: 'Treat', concerns: ['Anti-ageing'] },
-  { range: 'Lamelle Serra', name: 'Serra Calming Cleanser', desc: 'A soft, non-foaming cleanser for sensitive skin.', step: 'Cleanse', concerns: ['Sensitive'] },
+  { range: 'Lamelle Correctives', name: 'Corrective Vita C Lipid Serum', link: 'corrective-vita-c-lipid-serum-30-ml', desc: 'A gentle vitamin C serum that brightens, smooths and protects, even on dry or sensitive skin.', step: 'Treat', concerns: ['Pigmentation', 'Anti-ageing', 'Hydration'], pages: ['home'], best: true },
+  { range: 'Lamelle Serra', name: 'Serra Restore Cream', link: 'serra-restore-cream-50ml', desc: 'A light, non-oily cream that supports the skin barrier and soothes dry, itchy or sensitive skin.', step: 'Hydrate', concerns: ['Sensitive', 'Hydration'], pages: ['home', 'microneedling', 'chemical-peel', 'dermaplaning'], best: true },
+  { range: 'Lamelle Clarity', name: 'Clarity Active Cleanse', link: 'clarity-active-cleanse-125ml', desc: 'A soap-free gel cleanser that gently exfoliates acne-prone skin without drying it out.', step: 'Cleanse', concerns: ['Acne'], pages: ['home'], best: true },
+  { range: 'Lamelle Helase', name: 'Helase 50 Sun Cream', link: 'helase-50-50-ml', desc: 'Sunscreen with antioxidants that protects against UV, visible light and infrared. Not for very oily skin.', step: 'Protect', concerns: ['Anti-ageing', 'Sensitive'], pages: ['home', 'microneedling', 'chemical-peel', 'dermaplaning'], best: true },
+  { range: 'Lamelle', name: 'Restorative Balm', link: 'product-2', desc: 'A breathable balm that forms a protective layer over the skin while it recovers.', step: 'Hydrate', concerns: ['Sensitive', 'Hydration'], pages: ['home', 'microneedling', 'chemical-peel', 'dermaplaning'] },
+  { range: 'Lamelle Dermaheal', name: 'Barrier Repair Cream', link: 'product-17', desc: 'A rich lanolin cream that helps restore very dry skin and the skin barrier after treatments such as peels.', step: 'Hydrate', concerns: ['Sensitive', 'Hydration'], pages: ['microneedling', 'chemical-peel', 'dermaplaning'] },
+  { range: 'Lamelle', name: 'RFM Stem Cell Serum', link: 'product-6', desc: 'An advanced anti-ageing serum for firmer-looking, brighter skin, suited to mature or prematurely ageing skin.', step: 'Treat', concerns: ['Anti-ageing'], pages: ['microneedling'], best: true },
+  { range: 'Lamelle', name: 'Nourish Revitalise Cream', link: 'nourish-revitalise-cream', desc: 'A medium-weight moisturiser with antioxidant vitamin C for brighter-looking skin.', step: 'Hydrate', concerns: ['Hydration', 'Anti-ageing'], pages: ['chemical-peel', 'dermaplaning'] },
+  { range: 'Lamelle Serra', name: 'Serra Cleansing Gel', link: 'serra-cleansing-gel-125ml', desc: 'A gentle, soap-free gel-cream cleanser that leaves dry skin soothed and hydrated.', step: 'Cleanse', concerns: ['Sensitive', 'Hydration'], pages: ['home', 'microneedling', 'chemical-peel', 'dermaplaning'] },
+  { range: 'Lamelle Correctives', name: 'Corrective HA Plus', link: 'corrective-ha-plus-30ml', desc: 'A hydrating serum with four types of hyaluronic acid to plump and strengthen skin.', step: 'Hydrate', concerns: ['Hydration'], pages: ['home', 'microneedling', 'chemical-peel', 'dermaplaning'] },
+  { range: 'Lamelle Dermaheal', name: 'Dermaheal Eye Regeneration', link: 'dermaheal-eye-regeneration-plus20ml', desc: 'An eye treatment with growth factors and antioxidants that helps reduce puffiness.', step: 'Treat', concerns: ['Anti-ageing'], pages: ['microneedling', 'chemical-peel', 'dermaplaning'] },
+  { range: 'Lamelle Luminesce', name: 'Luminesce Evening Glow', link: 'luminesce-evening-glow-50ml', desc: 'A brightening night cream with gentle exfoliators and a non-irritating form of retinoic acid.', step: 'Treat', concerns: ['Pigmentation'], pages: [], best: true }
 ];
 
-var HOME_PICKS = ['Corrective Vita C Lipid Serum', 'Serra Restore Cream', 'Clarity Active Cleanse', 'Helase 50 Sun Cream'];
+function onPage(key) { return PRODUCTS.filter(function (p) { return p.pages.indexOf(key) > -1; }); }
+function productUrl(p) { return 'https://skinconfidence.co.za/product/' + p.link + '/?sc=230984738'; }
 
-function byName(names) {
-  return names.map(function (n) { return PRODUCTS.filter(function (p) { return p.name === n; })[0]; }).filter(Boolean);
-}
-
-var BOTTLES = {
-  Cleanse: '<rect x="44" y="18" width="12" height="10" rx="2"/><path d="M38 34c0-4 3-6 6-6h12c3 0 6 2 6 6v52c0 4-3 6-6 6H44c-3 0-6-2-6-6Z"/>',
-  Treat: '<rect x="45" y="14" width="10" height="14" rx="4"/><rect x="42" y="28" width="16" height="6" rx="1"/><path d="M40 40c0-4 2-6 6-6h8c4 0 6 2 6 6v46c0 4-2 6-6 6h-8c-4 0-6-2-6-6Z"/>',
-  Hydrate: '<rect x="30" y="44" width="40" height="10" rx="3"/><path d="M32 54h36v26c0 6-4 10-10 10H42c-6 0-10-4-10-10Z"/>',
-  Protect: '<rect x="44" y="16" width="12" height="8" rx="2"/><path d="M40 24h20l6 62c0 4-3 6-6 6H40c-3 0-6-2-6-6Z"/>'
-};
+function productImg(p) { return 'images/products/' + p.name.toLowerCase().replace(/\W+/g, '-') + '.jpg'; }
 
 function productCard(p) {
   return '<article class="prod" data-concerns="' + esc(p.concerns.join('|')) + '">' +
     '<div class="prod-img">' + (p.best ? '<span class="tag">Michelle\'s pick</span>' : '') +
-    '<svg width="110" height="110" viewBox="0 0 100 100" fill="#fff" stroke="#b9c4ae" stroke-width="1.6" stroke-linejoin="round">' + BOTTLES[p.step] + '<path d="M44 62h12" stroke="#C9A66B"/></svg>' +
-    '<span class="ph-label">Product photo</span></div>' +
+    '<img src="' + productImg(p) + '" width="640" height="640" loading="lazy" alt="' + esc(p.name) + ' by Lamelle" /></div>' +
     '<div class="prod-body"><div class="prod-range">' + esc(p.range) + ' &middot; ' + p.step + '</div>' +
     '<h3 class="prod-name">' + esc(p.name) + '</h3><p class="prod-desc">' + esc(p.desc) + '</p>' +
     '<div class="prod-tags">' + p.concerns.slice(0, 3).map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>' +
-    '<div class="prod-actions"><a class="btn btn-primary btn-sm" href="' + SHOP_URL + '" target="_blank" rel="noopener sponsored">Shop<span class="long"> on Skin Confidence</span> &#8599;</a>' +
+    '<div class="prod-actions"><a class="btn btn-primary btn-sm" href="' + productUrl(p) + '" target="_blank" rel="noopener sponsored">Shop<span class="long"> on Skin Confidence</span> &#8599;</a>' +
     '<a class="prod-ask" href="' + wa('Hi Michelle, is the ' + p.name + ' right for my skin?') + '" target="_blank" rel="noopener">Not sure? Ask Michelle</a></div></div></article>';
 }
 
@@ -377,10 +359,7 @@ function renderTreatment(el) {
   var t = TREATMENTS.filter(function (x) { return x.slug === slug; })[0] || TREATMENTS[0];
   document.title = t.name + ' in Worcester | Fine Lines Aesthetic Salon';
 
-  var paired = t.products ? byName(t.products) : PRODUCTS.filter(function (p) {
-    return p.concerns.some(function (c) { return t.concerns.indexOf(c) > -1; });
-  }).sort(function (a, b) { return (b.best ? 1 : 0) - (a.best ? 1 : 0); }).slice(0, 3);
-  if (t.concerns[0] === 'Body') paired = [];
+  var paired = onPage(t.slug);
   var f = t.facts || {};
   var fact = function (k, v) { return '<div class="fact"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>'; };
 
@@ -426,10 +405,10 @@ function renderTreatment(el) {
         : 'Gallery slots for the new shoot photos: 1 large + 4 small per treatment. Before/after shots only with the client\'s written consent.') + '</div>' +
       gallery + '</div></section>' +
 
-    '<section style="background:var(--sage-soft)"><div class="wrap"><div class="after"><div><div class="eyebrow">Aftercare</div><h2 class="section-title" style="margin-bottom:26px">Looking after your skin afterwards</h2>' + (t.aftercareIntro ? '<p class="after-intro">' + t.aftercareIntro + '</p>' : '') + '<ul>' +
+    '<section style="background:var(--sage-soft)"><div class="wrap"><div class="after' + (paired.length ? ' wide' : '') + '"><div><div class="eyebrow">Aftercare</div><h2 class="section-title" style="margin-bottom:26px">Looking after your skin afterwards</h2>' + (t.aftercareIntro ? '<p class="after-intro">' + t.aftercareIntro + '</p>' : '') + '<ul>' +
       t.aftercare.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>' + note('Aftercare points are a draft. Michelle to confirm against her own aftercare sheet.') + '</div>' +
       (paired.length
-        ? '<div><div class="pair-head"><h3>Homecare to pair with it</h3><a href="shop.html">View all products &rarr;</a></div><div class="prod-grid ' + (paired.length === 4 ? 'two' : 'three') + '">' + paired.map(productCard).join('') + '</div></div>'
+        ? '<div><div class="pair-head"><h3>Homecare to pair with it</h3><a href="shop.html">View all products &rarr;</a></div><div class="prod-grid centred">' + paired.map(productCard).join('') + '</div></div>'
         : '<div class="good-for"><h3>Between appointments</h3><p style="font-size:14.5px;color:#4a4a42;margin:0 0 18px">Ask Michelle which homecare products will keep your results looking their best.</p><a class="btn btn-secondary btn-sm" href="shop.html">Browse homecare</a></div>') +
     '</div></div></section>' +
 
@@ -461,8 +440,7 @@ function renderShop(el) {
       '<div class="how-item"><div class="num">3</div><div><h3>Delivered to your door</h3><p>Skin Confidence handles payment and delivery. Questions? Ask Michelle.</p></div></div>' +
     '</div></div></section>' +
 
-    '<section id="products"><div class="wrap"><div class="section-head"><div class="eyebrow">The range</div><h2 class="section-title">Shop by skin concern</h2>' +
-      note('Sample line-up of 12. Michelle to send her 10&ndash;15 picks with the product page link from her Skin Confidence account for each, so every button goes straight to that product with her affiliate code. Product photos come from Lamelle\'s media pack or the shoot.') + '</div>' +
+    '<section id="products"><div class="wrap"><div class="section-head"><div class="eyebrow">The range</div><h2 class="section-title">Shop by skin concern</h2>' + '</div>' +
       '<div class="filters" role="group" aria-label="Filter by concern"><span class="lbl">Concern</span>' +
       filters.map(function (f, i) { return '<button type="button" class="filter' + (i ? '' : ' on') + '" data-f="' + f + '">' + f + '</button>'; }).join('') +
       '<span class="count"></span></div>' +
@@ -514,7 +492,7 @@ function renderHome() {
     }).join('');
   }
   var feat = document.getElementById('featured');
-  if (feat) feat.innerHTML = byName(HOME_PICKS).map(productCard).join('');
+  if (feat) feat.innerHTML = onPage('home').map(productCard).join('');
   var homeCta = document.getElementById('home-cta');
   if (homeCta) homeCta.outerHTML = cta('Let\'s talk about your skin', 'The fastest way to book a treatment or ask a question is a WhatsApp message straight to Michelle.');
 }
