@@ -18,7 +18,7 @@ var TREATMENTS = [
   {
     slug: 'microneedling',
     name: 'Microneedling',
-    short: 'Collagen induction for texture, scarring and fine lines',
+    short: 'Boost collagen, improve texture and soften fine lines.',
     img: 'images/services/microneedling-card.jpg',
     hero: { src: 'images/services/microneedling-hero.jpg', alt: 'Michelle performing a microneedling treatment in the Fine Lines treatment room' },
     gallery: [
@@ -69,15 +69,17 @@ var TREATMENTS = [
   {
     slug: 'chemical-peel',
     name: 'Chemical Peel',
-    short: 'Brighter, smoother, more even skin tone',
+    short: 'Renew skin, improve tone and reveal a brighter complexion.',
     img: 'images/services/chemical-peel-card.jpg',
     hero: { src: 'images/services/chemical-peel-hero.jpg', alt: 'Michelle applying a chemical peel with a fan brush' },
     gallery: [
       { src: 'images/services/chemical-peel-1.jpg', alt: 'Chemical peel being applied with a fan brush', pos: '50% 45%' },
       { src: 'images/services/chemical-peel-2.jpg', alt: 'Peel solution ready on the fan brush during a chemical peel', pos: '50% 38%' },
-      { src: 'images/services/chemical-peel-3.jpg', alt: 'Neck and shoulder massage to finish a chemical peel treatment', pos: '50% 45%' }
+      { src: 'images/services/chemical-peel-3.jpg', alt: 'Neck and shoulder massage to finish a chemical peel treatment', pos: '50% 45%' },
+      { src: 'images/services/microneedling-led.jpg', alt: 'Client relaxing under the red LED light therapy mask after a chemical peel', pos: '50% 50%' }
     ],
     facts: { duration: '30 min &ndash; 1 Hour', downtime: '24 Hours', from: 'R390 &ndash; R500' },
+    card: { bullets: ['Brightens and evens skin tone', 'Softens the look of pigmentation', 'Refines texture'] },
     lead: 'A chemical peel gently exfoliates the skin for a smoother, brighter, more even complexion, targeting pigmentation, texture and breakouts.',
     what: [
       'A chemical peel is a skin-renewing treatment that uses carefully selected exfoliating acids to remove dead skin cells from the surface of the skin and encourage natural skin renewal.',
@@ -86,19 +88,21 @@ var TREATMENTS = [
     goodFor: ['Pigmentation', 'Uneven skin tone', 'Breakouts & congestion', 'Rough texture', 'Dull skin', 'Early signs of ageing'],
     notFor: 'Not suitable on sunburnt or broken skin, or if you are using certain prescription skin medication. Michelle will check this with you first.',
     benefits: [
-      ['Brightens and evens skin tone', 'Removes the dull surface layer so skin reflects light more evenly.'],
-      ['Softens the look of pigmentation', 'Helps fade sun spots and uneven patches over a course of peels.'],
-      ['Refines texture', 'Skin feels smoother and looks more refined.'],
-      ['Helps clear breakouts', 'Keeps pores clear and calms congested skin.'],
-      ['Tailored strength', 'The peel is matched to your skin, not one-size-fits-all.'],
+      ['Improved Skin Texture', 'Helps remove the build-up of dead skin cells, leaving your skin feeling smoother, softer and more refined.'],
+      ['Brighter, More Radiant Skin', 'Encourages skin renewal to improve dullness and reveal a fresher, more luminous complexion.'],
+      ['More Even Skin Tone', 'Helps improve the appearance of uneven pigmentation, dark spots and sun-related discolouration.'],
+      ['Acne & Blemish Support', 'Certain chemical peels can help improve the appearance of congested pores, breakouts and post-acne marks.'],
+      ['Softer-Looking Fine Lines', 'Regular, appropriate treatments can help improve the appearance of fine lines and early signs of ageing.'],
       ['Little to no downtime', 'Most clients go straight back to their day.']
     ],
     steps: [
-      ['Consultation', 'We look at your skin and choose the right peel and strength.'],
-      ['Cleanse & prep', 'Skin is cleansed and degreased so the peel works evenly.'],
-      ['Peel application', 'The peel is applied and closely monitored, then neutralised.'],
-      ['Calm & protect', 'A soothing finish and SPF, plus your homecare plan.']
+      ['Skin Consultation', 'We begin by discussing your skin concerns, goals, current skincare routine and treatment history. This helps us understand what your skin needs and determine whether a chemical peel is suitable for you.'],
+      ['Skin Preparation', 'Your skin is thoroughly cleansed to remove make-up, oil and impurities, ensuring it is properly prepared for the treatment.'],
+      ['Chemical Peel Application', 'The selected chemical peel is carefully applied to your skin according to the manufacturer\'s protocol and your skin\'s needs. During this step, you may experience mild tingling, warmth or a slight stinging sensation.'],
+      ['Soothing & LED Light Therapy', 'After the chemical peel treatment, soothing and hydrating skincare is applied to comfort and support the skin. We then incorporate LED Light Therapy to help calm the skin and support the post-treatment recovery process.'],
+      ['Aftercare Guidance', 'Before you leave, we\'ll explain exactly how to care for your skin at home, which products to avoid, the importance of daily SPF and what to expect during the skin renewal process.']
     ],
+    products: ['Helase 50 Sun Cream', 'Serra Restore Cream', 'Nourish Revitalise Cream'],
     aftercare: [
       'Light flaking can happen for a few days. Let it shed and don\'t pick.',
       'Use a gentle cleanser and moisturiser only for the first few days.',
@@ -107,8 +111,8 @@ var TREATMENTS = [
     ],
     concerns: ['Pigmentation', 'Acne'],
     faq: [
-      ['Will my skin peel a lot?', 'It depends on the peel. Many professional peels cause little or no visible peeling. Michelle will tell you what to expect.'],
-      ['Can I have a peel in summer?', 'Yes, as long as you are strict with SPF. Michelle will choose a peel that suits the season.']
+      ['Will my skin peel a lot?', 'The amount of peeling depends on the type of chemical peel selected and your skin\'s individual response. Some peels cause little to no visible peeling, while others may result in mild to more noticeable flaking over the following days. Your skin will be assessed beforehand, and you\'ll be guided on what to expect during the recovery process.'],
+      ['Can I have a chemical peel in summer?', 'Yes, certain chemical peels can be performed during summer, depending on your skin type, the peel selected and your lifestyle. Sun protection is especially important following treatment. Daily broad-spectrum SPF 30&ndash;50 and limiting direct sun exposure are essential to protect your skin and support the best possible results.']
     ]
   },
   {
@@ -116,13 +120,15 @@ var TREATMENTS = [
     name: 'Dermaplaning',
     short: 'Instant smoothness and a fresh glow',
     img: 'images/services/dermaplaning-card.jpg',
-    hero: { src: 'images/services/dermaplaning-hero.jpg', alt: 'Michelle preparing a client\'s skin for dermaplaning under the treatment lamp' },
+    hero: { src: 'images/services/dermaplaning-hero-2.jpg', alt: 'Michelle dermaplaning a client\'s face in the Fine Lines treatment room' },
     gallery: [
       { src: 'images/services/dermaplaning-1.jpg', alt: 'Dermaplaning around the chin with a sterile blade' },
       { src: 'images/services/dermaplaning-2.jpg', alt: 'Michelle massaging a client\'s neck during a dermaplaning treatment', pos: '50% 45%' },
       { src: 'images/services/dermaplaning-3.jpg', alt: 'Dermaplaning blade gliding along a client\'s jawline' },
       { src: 'images/services/dermaplaning-4.jpg', alt: 'Client relaxing on the treatment bed in the Fine Lines treatment room', pos: '50% 55%' }
     ],
+    facts: { duration: '30 min &ndash; 1 Hour', downtime: 'None', price: 'R390 &ndash; R500' },
+    card: { bullets: ['Gently exfoliates', 'Removes peach fuzz', 'Better product absorption'] },
     lead: 'Dermaplaning is a manual exfoliation where a sterile blade gently removes the top layer of dead skin cells and fine vellus hair, for instantly smoother, brighter skin.',
     what: [
       'Using a sterile surgical blade held at a gentle angle, Michelle lifts away dead skin cells and the fine "peach fuzz" hair that traps oil and dulls your skin.',
@@ -131,35 +137,37 @@ var TREATMENTS = [
     goodFor: ['Dull skin', 'Peach fuzz', 'Rough texture', 'Make-up that won\'t sit smoothly', 'Before an event', 'Prep before a peel'],
     notFor: 'Not suitable during active acne breakouts or on inflamed skin. Michelle will check this with you first.',
     benefits: [
-      ['Gently exfoliates', 'Removes the dead surface layer without harsh scrubs.'],
-      ['Removes peach fuzz', 'Fine vellus hair is removed and grows back the same, not thicker.'],
-      ['Better product absorption', 'Serums and moisturisers reach the skin more effectively.'],
-      ['Instant glow', 'Visible results straight after your treatment.'],
-      ['Smoother make-up', 'Foundation applies more evenly on a smooth surface.'],
-      ['No downtime', 'Ideal before a special occasion.']
+      ['Smoother Skin Texture', 'Removes surface build-up, leaving your skin feeling soft and silky.'],
+      ['Brighter Complexion', 'Helps reduce dullness and reveal a fresher, more radiant appearance.'],
+      ['Improved Product Application', 'Allows skincare and make-up to glide more smoothly over the skin.'],
+      ['Refined Skin Appearance', 'Helps improve the look of uneven skin texture.'],
+      ['Instant Glow', 'Leaves your skin looking refreshed, polished and revitalised.']
     ],
     steps: [
-      ['Consultation', 'We check your skin and talk about what you want from the treatment.'],
-      ['Cleanse & prep', 'Skin is cleansed and dried so the blade glides evenly.'],
-      ['Dermaplane', 'Short, gentle strokes remove dead skin and fine hair.'],
-      ['Nourish & protect', 'A hydrating finish and SPF to seal in the glow.']
+      ['Skin Consultation', 'We begin by discussing your skin concerns, goals and skincare routine to ensure dermaplaning is suitable for your skin.'],
+      ['Skin Preparation', 'Your skin is thoroughly cleansed to remove make-up, oil and impurities, preparing it for the treatment.'],
+      ['Dermaplaning Treatment', 'Using a professional dermaplaning blade, dead skin cells and fine facial hair are gently removed from the skin\'s surface, revealing a smoother and brighter-looking complexion.'],
+      ['LED Light Therapy', 'Following dermaplaning, we incorporate LED Light Therapy to help soothe the skin and support its natural recovery process.'],
+      ['Soothing & Hydration', 'Suitable hydrating and soothing skincare products are applied to nourish and comfort your freshly exfoliated skin.']
     ],
+    products: ['Helase 50 Sun Cream', 'Serra Cleansing Gel', 'Serra Restore Cream', 'Corrective HA Plus'],
     aftercare: [
-      'Skin may be slightly pink for a few hours.',
-      'Avoid exfoliants and retinol for a few days.',
-      'Use SPF every day. Freshly exfoliated skin is more sun-sensitive.',
-      'Keep hands off the face and use clean pillowcases.'
+      'Apply broad-spectrum SPF 30&ndash;50 every day.',
+      'Avoid direct sun exposure.',
+      'Avoid retinol, AHA/BHA acids and other strong active ingredients for 3&ndash;5 days.',
+      'Avoid harsh scrubs and exfoliating products.',
+      'Avoid unnecessary touching of your skin.'
     ],
     concerns: ['Anti-ageing', 'Hydration'],
     faq: [
-      ['Will the hair grow back thicker?', 'No. Vellus hair grows back exactly the same. Dermaplaning does not change the hair follicle.'],
-      ['Can it be combined with other treatments?', 'Yes. Dermaplaning is often done before a peel so the peel can work more evenly.']
+      ['Will the hair grow back thicker?', 'No. Dermaplaning does not change the structure, thickness or growth rate of your facial hair. The fine vellus hair will grow back naturally with the same texture and appearance as before treatment.'],
+      ['Can dermaplaning be combined with other treatments?', 'Yes. Dermaplaning can be combined with selected treatments, such as certain chemical peels, to enhance the overall exfoliation process. However, not all treatments are suitable to combine in one session. Your skin will be assessed beforehand to ensure the combination is appropriate and safe.']
     ]
   },
   {
     slug: 'pedicure',
     name: 'Gel / Cutex Pedicure',
-    short: 'Shaped nails, soft feet and a lasting finish',
+    short: 'Beautifully polished nails and perfectly pampered feet.',
     img: 'images/services/pedicure-card.jpg',
     hero: { src: 'images/services/pedicure-hero.jpg', alt: 'Freshly painted coral toenails after a pedicure at Fine Lines Aesthetic Salon', pos: '50% 80%' },
     gallery: [
@@ -167,10 +175,13 @@ var TREATMENTS = [
       { src: 'images/services/pedicure-2.jpg', alt: 'Close-up of polish being applied to a toenail', pos: '50% 50%' },
       { src: 'images/services/pedicure-3.jpg', alt: 'Michelle painting a client\'s toenails coral', pos: '50% 55%' }
     ],
-    lead: 'A pedicure is a therapeutic treatment for your feet that shapes your toenails, cares for your skin and finishes with gel or cutex polish.',
+    facts: { duration: '1 Hour', downtime: 'None', price: 'R230 &ndash; R330' },
+    card: { lead: 'A pedicure is a therapeutic treatment for your feet that shapes your toenails, cares for your skin and finishes with gel or cutex polish.' },
+    lead: 'Pampered feet, beautifully groomed nails and a fresh, polished finish.',
+    whatTitle: 'What\'s included',
     what: [
-      'Your feet are soaked, nails shaped and cuticles tidied, then rough skin is smoothed and your feet and lower legs are massaged.',
-      'Finish with gel for a long-lasting, chip-resistant shine, or classic cutex if you like to change your colour more often.'
+      '<b>Gel/Cutex Pedicure:</b><br />Cuticle care, nail shaping, gentle foot exfoliation and your choice of gel or regular polish for a beautifully finished look.',
+      '<b>Deluxe Gel/Cutex Pedicure:</b><br />Cuticle care, nail shaping, foot exfoliation, a refreshing foot scrub, your choice of gel or regular polish, finished with a relaxing foot massage.'
     ],
     goodFor: ['Dry, rough heels', 'Untidy cuticles', 'Tired feet', 'Holiday or event prep', 'Long-lasting colour (gel)', 'Regular maintenance'],
     notFor: 'If you have a foot infection or open wounds, please let Michelle know before your booking.',
@@ -183,32 +194,36 @@ var TREATMENTS = [
       ['Time for you', 'An hour to sit back and switch off.']
     ],
     steps: [
-      ['Soak', 'A warm soak softens skin and nails.'],
-      ['Shape & tidy', 'Nails are cut, shaped and cuticles cared for.'],
-      ['Smooth & massage', 'Hard skin is buffed away, then a relaxing massage.'],
-      ['Polish', 'Gel or cutex colour of your choice.']
+      ['Cuticle care'],
+      ['Nail shaping'],
+      ['Gentle foot exfoliation'],
+      ['Choice of gel or regular polish application']
     ],
     aftercare: [
-      'Gel is dry immediately. Cutex needs time to cure, so wear open shoes home.',
-      'Moisturise your feet daily to keep heels soft.',
-      'Book gel removal at the salon rather than peeling it off.'
+      'Moisturise your feet daily to prevent dryness.',
+      'Apply cuticle oil to keep your nails and cuticles nourished.',
+      'Avoid picking or peeling gel polish.',
+      'Book regular pedicures to maintain healthy, well-groomed feet.'
     ],
     concerns: ['Body'],
     faq: [
-      ['How long does gel last on toes?', 'Usually several weeks, depending on how fast your nails grow.'],
-      ['Should I bring my own colour?', 'You are welcome to, but there is a range of colours to choose from at the salon.']
+      ['How often should I get a pedicure?', 'A pedicure every 4&ndash;6 weeks is generally recommended to maintain well-groomed nails and healthy-looking feet.'],
+      ['How long does a gel pedicure last?', 'Gel polish can typically last 2&ndash;4 weeks, depending on nail growth, lifestyle and aftercare.'],
+      ['Is a Deluxe Pedicure different from a regular pedicure?', 'Yes! The Deluxe Pedicure includes additional pampering with a foot scrub and relaxing foot massage, giving your feet some extra care and attention.']
     ]
   },
   {
     slug: 'facial-wax-tint',
     name: 'Facial Wax & Tint',
-    short: 'Defined brows and lashes, smooth skin',
+    short: 'Beautifully defined brows, enhanced lashes and smooth skin.',
     img: null,
     card: {
       name: 'Facial Waxes &amp; Tints',
       lead: 'Eyebrow, lip and chin wax.<br />Eyebrow and eyelash tint.',
       bullets: ['Consistent waxing over time can make regrowth feel finer or softer.', 'Reduces the need for daily brow pencils, gels, or mascara.']
     },
+    facts: { duration: '10 &ndash; 30 min', downtime: 'None', from: 'R70' },
+    whatTitle: 'How facial waxes and tints work',
     lead: 'Brow shaping, facial waxing and lash or brow tinting for a polished, low-maintenance look.',
     what: [
       'Facial waxing removes unwanted hair from the brows, lip and chin for smooth skin that lasts for weeks.',
@@ -217,12 +232,10 @@ var TREATMENTS = [
     goodFor: ['Brow shaping', 'Upper lip & chin', 'Fair or sparse brows', 'Light lashes', 'Holiday prep', 'Low-maintenance routine'],
     notFor: 'A patch test is needed before your first tint. Not suitable on skin using retinol in the treatment area.',
     benefits: [
-      ['Smooth for weeks', 'Hair is removed from the root.'],
-      ['Defined brows', 'Shaped to suit your face.'],
-      ['No mascara mornings', 'Tinted lashes look done without make-up.'],
-      ['Quick appointment', 'Easy to add on to another treatment.'],
-      ['Gentle on skin', 'Soothing products used after waxing.'],
-      ['Patch tested', 'Your safety comes first.']
+      ['Defined & Shaped Brows', 'Eyebrow waxing removes unwanted hair to create a clean, neat shape that complements your natural facial features.'],
+      ['Enhanced Brow Definition', 'Brow tinting adds colour to your natural brow hairs, helping them appear fuller, more defined and evenly toned.'],
+      ['Beautifully Enhanced Lashes', 'Eyelash tinting darkens your natural lashes, making them appear more noticeable without the need for mascara.'],
+      ['Quick appointment', 'Easy to add on to another treatment.']
     ],
     steps: [
       ['Consultation', 'We agree on shape and shade.'],
@@ -230,14 +243,18 @@ var TREATMENTS = [
       ['Wax & tint', 'Hair removed and tint applied.'],
       ['Soothe', 'A calming finish for the skin.']
     ],
+    aftercareIntro: 'To protect your skin and maintain your results, follow these simple aftercare guidelines:',
     aftercare: [
-      'Avoid heat, sun and make-up on waxed areas for 24 hours.',
-      'Avoid oil-based cleansers around tinted areas to make the tint last.'
+      'Avoid touching or rubbing the treated areas immediately after treatment.',
+      'Avoid direct sun exposure for 24&ndash;48 hours.',
+      'Avoid exfoliating products, retinol and active skincare ingredients for 48 hours.',
+      'Avoid oil-based products around freshly tinted brows and lashes for the first 24 hours.'
     ],
     concerns: ['Body'],
     faq: [
-      ['Do I need a patch test?', 'Yes, before your first tint, at least 48 hours before your appointment.'],
-      ['How long does a tint last?', 'Usually three to six weeks.']
+      ['How long does brow tint last?', 'Brow tint typically lasts around 2&ndash;4 weeks on the brow hairs, depending on your hair growth, skin type and aftercare.'],
+      ['How long does lash tint last?', 'Lash tint generally lasts 3&ndash;4 weeks, depending on your natural lash growth cycle.'],
+      ['Will waxing irritate my skin?', 'Some temporary redness or sensitivity may occur after waxing. This usually settles within a few hours. Your skin will be assessed before treatment to ensure waxing is suitable.']
     ]
   }
 ];
@@ -252,6 +269,9 @@ var PRODUCTS = [
   { range: 'Lamelle', name: 'Restorative Balm', desc: 'A rich balm that comforts and protects the skin while it recovers after a treatment.', step: 'Hydrate', concerns: ['Sensitive'] },
   { range: 'Lamelle Dermaheal', name: 'Barrier Repair Cream', desc: 'Soothes and restores the skin barrier after treatments.', step: 'Hydrate', concerns: ['Sensitive', 'Hydration'] },
   { range: 'Lamelle', name: 'RFM Stem Cell Serum', desc: 'A serum that supports skin repair and renewal between treatments.', step: 'Treat', concerns: ['Anti-ageing'] },
+  { range: 'Lamelle', name: 'Nourish Revitalise Cream', desc: 'A nourishing moisturiser that helps keep skin soft and comfortable.', step: 'Hydrate', concerns: ['Hydration'] },
+  { range: 'Lamelle Serra', name: 'Serra Cleansing Gel', desc: 'A gentle cleansing gel for sensitive skin.', step: 'Cleanse', concerns: ['Sensitive'] },
+  { range: 'Lamelle Correctives', name: 'Corrective HA Plus', desc: 'A hyaluronic acid product that helps keep skin hydrated.', step: 'Treat', concerns: ['Hydration'] },
   { range: 'Lamelle Clarity', name: 'Clarity Active Serum', desc: 'A targeted serum to calm breakouts and keep pores clear.', step: 'Treat', concerns: ['Acne'] },
   { range: 'Lamelle Clarity', name: 'Clarity Oil-Free Moisturiser', desc: 'Lightweight hydration that won\'t clog pores.', step: 'Hydrate', concerns: ['Acne'] },
   { range: 'Lamelle Brightening', name: 'Brightening Cleanser', desc: 'A gentle cleanser for skin prone to pigmentation.', step: 'Cleanse', concerns: ['Pigmentation'] },
@@ -380,14 +400,14 @@ function renderTreatment(el) {
       (t.tbc ? note('Page only goes live once Michelle confirms Facial Wax &amp; Tint as a full service. Copy below is a draft.') : '') +
       '<div class="ph-grid"><div>' +
         '<div class="eyebrow">Treatment</div><h1>' + t.name + '</h1><p class="lead">' + t.lead + '</p>' +
-        '<div class="facts">' + fact('Duration', f.duration || TBC) + fact('Downtime', f.downtime || TBC) + fact('From', f.from || 'R ' + TBC) + '</div>' +
+        '<div class="facts">' + fact('Duration', f.duration || TBC) + fact('Downtime', f.downtime || TBC) + fact(f.price ? 'Price' : 'From', f.price || f.from || 'R ' + TBC) + '</div>' +
         '<div class="hero-actions"><a class="btn btn-primary" data-book href="' + BOOK_HREF + '" target="_blank" rel="noopener">Book this treatment</a>' +
         '<a class="btn btn-secondary" href="' + wa('Hi there,\nI am interested in ' + t.name + ', can you tell me more.') + '" target="_blank" rel="noopener">Ask Michelle a question</a></div>' +
         (t.facts ? '' : note('Michelle to supply duration, downtime and starting price per treatment. Prices also go into Google\'s salon listing data.')) +
       '</div><div class="ph-media">' + heroImg + '</div></div>' +
     '</div></div>' +
 
-    '<section><div class="wrap"><div class="split"><div><div class="eyebrow">What it is</div><h2 class="section-title" style="margin-bottom:24px">How ' + t.name.toLowerCase().replace('gel / cutex ', '') + ' works</h2>' +
+    '<section><div class="wrap"><div class="split"><div><div class="eyebrow">What it is</div><h2 class="section-title" style="margin-bottom:24px">' + (t.whatTitle || 'How ' + t.name.toLowerCase().replace('gel / cutex ', '') + ' works') + '</h2>' +
       t.what.map(function (p) { return '<p>' + p + '</p>'; }).join('') + note('Expanded copy is a draft built from Michelle\'s card copy. She reviews for accuracy before launch.') + '</div>' +
       '<div class="good-for"><h3>Good for</h3><div class="chips">' + t.goodFor.map(function (g) { return '<span class="chip">' + g + '</span>'; }).join('') + '</div>' +
       '<p class="not-for">' + t.notFor + '</p></div></div></div></section>' +
@@ -396,17 +416,17 @@ function renderTreatment(el) {
         ? '<div class="eyebrow">What to expect</div><h2 class="section-title">' + t.benefitsTitle + '</h2>'
         : '<div class="eyebrow">Benefits</div><h2 class="section-title">What you can expect from ' + t.name.replace('Gel / Cutex ', 'a ') + '</h2>') +
       (t.benefitsIntro ? '<p class="section-desc">' + t.benefitsIntro + '</p>' : '') + '</div>' +
-      '<div class="ben-grid">' + t.benefits.map(function (b, i) { return '<div class="ben why-item"><div><div class="n">0' + (i + 1) + '</div><h3>' + b[0] + '</h3><p>' + b[1] + '</p></div></div>'; }).join('') + '</div></div></section>' +
+      '<div class="ben-grid' + (t.benefits.length === 4 ? ' b4' : '') + '">' + t.benefits.map(function (b, i) { return '<div class="ben why-item"><div><div class="n">0' + (i + 1) + '</div><h3>' + b[0] + '</h3><p>' + b[1] + '</p></div></div>'; }).join('') + '</div></div></section>' +
 
     '<section><div class="wrap"><div class="section-head"><div class="eyebrow">Your appointment</div><h2 class="section-title">What happens on the day</h2></div>' +
-      '<div class="steps' + (t.steps.length === 5 ? ' s5' : '') + '">' + t.steps.map(function (s) { return '<div class="step faq-item" style="border:none;padding-bottom:0"><h3>' + s[0] + '</h3><p>' + s[1] + '</p></div>'; }).join('') + '</div></div></section>' +
+      '<div class="steps' + (t.steps.length === 5 ? ' s5' : '') + '">' + t.steps.map(function (s) { return '<div class="step faq-item" style="border:none;padding-bottom:0"><h3>' + s[0] + '</h3>' + (s[1] ? '<p>' + s[1] + '</p>' : '') + '</div>'; }).join('') + '</div></div></section>' +
 
     '<section><div class="wrap"><div class="section-head"><div class="eyebrow">At the salon</div><h2 class="section-title">' + t.name + ' at Fine Lines</h2>' +
       note(t.gallery ? 'Photos from the salon shoot, picked by Michelle. Before/after shots can be added later, only with the client\'s written consent.'
         : 'Gallery slots for the new shoot photos: 1 large + 4 small per treatment. Before/after shots only with the client\'s written consent.') + '</div>' +
       gallery + '</div></section>' +
 
-    '<section style="background:var(--sage-soft)"><div class="wrap"><div class="after"><div><div class="eyebrow">Aftercare</div><h2 class="section-title" style="margin-bottom:26px">Looking after your skin afterwards</h2><ul>' +
+    '<section style="background:var(--sage-soft)"><div class="wrap"><div class="after"><div><div class="eyebrow">Aftercare</div><h2 class="section-title" style="margin-bottom:26px">Looking after your skin afterwards</h2>' + (t.aftercareIntro ? '<p class="after-intro">' + t.aftercareIntro + '</p>' : '') + '<ul>' +
       t.aftercare.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ul>' + note('Aftercare points are a draft. Michelle to confirm against her own aftercare sheet.') + '</div>' +
       (paired.length
         ? '<div><div class="pair-head"><h3>Homecare to pair with it</h3><a href="shop.html">View all products &rarr;</a></div><div class="prod-grid ' + (paired.length === 4 ? 'two' : 'three') + '">' + paired.map(productCard).join('') + '</div></div>'
@@ -421,7 +441,7 @@ function renderTreatment(el) {
         return '<a href="treatment.html?t=' + x.slug + '"><div class="om">' + (x.img ? '<img src="' + x.img + '" width="960" height="720" loading="lazy" alt="" />' : photo('Shoot photo', '')) + '</div><div class="ot"><b>' + x.name + '</b><span>' + x.short + '</span></div></a>';
       }).join('') + '</div></div></section>' +
 
-    cta('Ready to book ' + t.name.replace('Gel / Cutex ', 'a ') + '?', 'Send Michelle a WhatsApp to book, or ask whether this treatment is right for your skin.');
+    cta('Ready to book ' + t.name.replace('Gel / Cutex ', 'a ') + '?', 'Send Michelle a WhatsApp to book, or ask whether this treatment is suitable for your skin.');
 }
 
 /* ---------- shop page ---------- */
@@ -430,13 +450,13 @@ function renderShop(el) {
   el.innerHTML =
     '<div class="page-hero" style="padding-bottom:56px"><div class="wrap">' +
       '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Shop Homecare</span></nav>' +
-      '<div class="shop-head"><div class="eyebrow">Homecare</div><h1>Keep your results working at home</h1>' +
-      '<p class="lead">The Lamelle products Michelle uses and recommends, chosen by skin concern. You order online and it is delivered to your door.</p>' +
+      '<div class="shop-head"><div class="eyebrow">Homecare</div><h1>Professional skincare, tailored to your skin</h1>' +
+      '<p class="lead">Discover a carefully selected range of Lamelle skincare products, professionally recommended by Michelle to support your skin\'s individual needs. Find the right products for your skin and enjoy the convenience of ordering online, with delivery straight to your door.</p>' +
       '<div class="hero-actions"><a class="btn btn-primary" href="#products">Browse products</a><a class="btn btn-secondary" href="' + wa('Hi Michelle, can you help me choose a homecare routine for my skin?') + '" target="_blank" rel="noopener">Help me choose</a></div></div>' +
     '</div></div>' +
 
     '<section style="padding:56px 0"><div class="wrap"><div class="how">' +
-      '<div class="how-item"><div class="num">1</div><div><h3>Choose your products</h3><p>Filter by your skin concern, or use the routine Michelle gave you.</p></div></div>' +
+      '<div class="how-item"><div class="num">1</div><div><h3>Choose your products</h3><p>Filter by your skin concern, or ask Michelle for advice on products.</p></div></div>' +
       '<div class="how-item"><div class="num">2</div><div><h3>Order on Skin Confidence</h3><p>Each button opens the product on Lamelle\'s online store, linked to Fine Lines.</p></div></div>' +
       '<div class="how-item"><div class="num">3</div><div><h3>Delivered to your door</h3><p>Skin Confidence handles payment and delivery. Questions? Ask Michelle.</p></div></div>' +
     '</div></div></section>' +
