@@ -90,8 +90,7 @@ var TREATMENTS = [
       ['Brighter, More Radiant Skin', 'Encourages skin renewal to improve dullness and reveal a fresher, more luminous complexion.'],
       ['More Even Skin Tone', 'Helps improve the appearance of uneven pigmentation, dark spots and sun-related discolouration.'],
       ['Acne & Blemish Support', 'Certain chemical peels can help improve the appearance of congested pores, breakouts and post-acne marks.'],
-      ['Softer-Looking Fine Lines', 'Regular, appropriate treatments can help improve the appearance of fine lines and early signs of ageing.'],
-      ['Little to no downtime', 'Most clients go straight back to their day.']
+      ['Softer-Looking Fine Lines', 'Regular, appropriate treatments can help improve the appearance of fine lines and early signs of ageing.']
     ],
     steps: [
       ['Skin Consultation', 'We begin by discussing your skin concerns, goals, current skincare routine and treatment history. This helps us understand what your skin needs and determine whether a chemical peel is suitable for you.'],
@@ -138,7 +137,8 @@ var TREATMENTS = [
       ['Brighter Complexion', 'Helps reduce dullness and reveal a fresher, more radiant appearance.'],
       ['Improved Product Application', 'Allows skincare and make-up to glide more smoothly over the skin.'],
       ['Refined Skin Appearance', 'Helps improve the look of uneven skin texture.'],
-      ['Instant Glow', 'Leaves your skin looking refreshed, polished and revitalised.']
+      ['Instant Glow', 'Leaves your skin looking refreshed, polished and revitalised.'],
+      ['Little to no downtime', 'Most clients go straight back to their day.']
     ],
     steps: [
       ['Skin Consultation', 'We begin by discussing your skin concerns, goals and skincare routine to ensure dermaplaning is suitable for your skin.'],

@@ -50,27 +50,8 @@
      Only sections listed here get a button. To sign a section off, delete its line.
      To reopen one, add its key (see the add() calls below) with the question to ask. */
   var OPEN = {
-    'home': {
-      'salon-photos': 'Which 4 photos from the shoot would you like here?'
-    },
-    't-microneedling': {
-      'aftercare': 'Are these 4 aftercare points correct? Please change anything that does not match your own aftercare sheet. If they are right, type Yes.'
-    },
-    't-chemical-peel': {
-      'benefits': 'The top of this page says 24 hours downtime, but benefit 6 says "Little to no downtime". Which one is right?',
-      'aftercare': 'Are these 4 aftercare points correct? Please change anything that does not match your own aftercare sheet. If they are right, type Yes.'
-    },
-    't-dermaplaning': {
-      'top': 'I swapped the photo at the top. Are you happy with this one, or would you like another photo from the shoot?',
-      'benefits': 'You sent 5 benefits, so I removed the old sixth one ("No downtime"). Are these 5 the full list?'
-    },
-    't-pedicure': {
-      'top': 'Is R230 to R330 right as one price range, or would you like separate prices for gel, cutex and the Deluxe?',
-      'benefits': 'These still mention a massage and softer heels, but only the Deluxe now includes a massage. What should they say? The pedicure card on the home page also says "Relaxes body and feet".'
-    },
     't-facial-wax-tint': {
-      'photos': 'This page has no photos yet. Which brow, lash or waxing photos can we use at the top and in this section?',
-      'faq': 'Your new questions leave out "Do I need a patch test?" (yes, at least 48 hours before the first tint). Should I put it back?'
+      'photos': 'This page has no photos yet. Which brow, lash or waxing photos can we use at the top and in this section?'
     }
   };
   var openHere = OPEN[pageKey] || {};
