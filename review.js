@@ -51,7 +51,11 @@
      To reopen one, add its key (see the add() calls below) with the question to ask. */
   var OPEN = {
     't-facial-wax-tint': {
-      'photos': 'This page has no photos yet. Which brow, lash or waxing photos can we use at the top and in this section?'
+      'top': 'The photo here, and the 4 lower down, were made with AI from your shoot photos, to use until the new photo shoot next year. Are you happy to use them for now? If anything looks wrong, tell me what.',
+      'photos': 'These 4 photos were made with AI from your shoot photos, until the new photo shoot next year. Are you happy with them for now?'
+    },
+    'shop': {
+      'products': 'Please check 3 things: 1. Are the product descriptions right? 2. Skin Confidence calls two products "RFM Serum" and "Helase 50". We use "RFM Stem Cell Serum" and "Helase 50 Sun Cream". Which names do you want? 3. May we use Skin Confidence’s product photos on your website?'
     }
   };
   var openHere = OPEN[pageKey] || {};

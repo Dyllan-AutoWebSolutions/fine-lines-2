@@ -212,7 +212,15 @@ var TREATMENTS = [
     slug: 'facial-wax-tint',
     name: 'Facial Wax & Tint',
     short: 'Beautifully defined brows, enhanced lashes and smooth skin.',
-    img: null,
+    img: 'images/services/facial-wax-tint-card.jpg',
+    /* AI-generated stand-ins (KIE Nano Banana 3, from the shoot photos) until the 2027 shoot */
+    hero: { src: 'images/services/facial-wax-tint-hero.jpg', alt: 'Michelle applying warm wax to shape a client’s eyebrow in the Fine Lines treatment room' },
+    gallery: [
+      { src: 'images/services/facial-wax-tint-1.jpg', alt: 'Michelle tinting a client’s eyelashes with under-eye pads in place' },
+      { src: 'images/services/facial-wax-tint-2.jpg', alt: 'Michelle tidying a freshly waxed eyebrow with tweezers and a spoolie', pos: '40% 50%' },
+      { src: 'images/services/facial-wax-tint-3.jpg', alt: 'Brow tint being brushed onto a client’s eyebrow' },
+      { src: 'images/services/facial-wax-tint-4.jpg', alt: 'A client smiling at her newly shaped and tinted brows in a hand mirror', pos: '45% 50%' }
+    ],
     card: {
       name: 'Facial Waxes &amp; Tints',
       lead: 'Eyebrow, lip and chin wax.<br />Eyebrow and eyelash tint.',
