@@ -519,3 +519,19 @@ function renderHome() {
   document.body.insertAdjacentHTML('beforeend', footer());
   mockBar();
 })();
+
+/* Lamelle banner: logo fades in, then the products drop into place once, when the banner comes into view */
+(function () {
+  var banner = document.querySelector('.lam-banner');
+  if (!banner || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var r = banner.getBoundingClientRect();
+  if (r.top < window.innerHeight * 0.6 && r.bottom > 0) return; // already on screen at load: leave it settled
+  banner.classList.add('lam-anim');
+  var io = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    banner.classList.add('is-in');
+    io.disconnect();
+  }, { threshold: 0.45 });
+  io.observe(banner);
+})();

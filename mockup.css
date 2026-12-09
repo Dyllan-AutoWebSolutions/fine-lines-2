@@ -262,3 +262,41 @@ body.mk-clean .tbc{background:none;outline:none;padding:0;}
   .shop-hero .shop-head .hero-actions{justify-content:flex-start;}
 }
 @media (min-width:1101px) and (max-width:1280px){ .shop-hero .shop-head{max-width:430px;} .shop-hero .shop-head h1{font-size:48px;} .shop-hero .shop-head .lead{font-size:15px;} }
+
+/* Lamelle banner: HD logo with product cut-outs layered behind and over it */
+.lam-banner{background:radial-gradient(ellipse 60% 70% at 50% 50%,#fff 0%,var(--cream) 70%);padding:56px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);overflow:hidden;}
+.lam-stage{position:relative;max-width:1080px;margin:0 auto;aspect-ratio:1080/470;}
+.lam-logo{position:absolute;left:50%;top:50%;width:58%;translate:-50% -50%;z-index:2;display:block;}
+.lam-logo img{display:block;width:100%;height:auto;}
+.lam-prod{position:absolute;display:block;height:var(--h);left:var(--x);top:var(--y);rotate:var(--r);z-index:var(--z,1);
+  transition:scale .35s var(--ease-soft);}
+.lam-prod img{display:block;height:100%;width:auto;filter:drop-shadow(0 18px 18px rgba(43,54,39,0.22)) drop-shadow(0 4px 5px rgba(43,54,39,0.14));}
+.lam-prod:hover,.lam-prod:focus-visible{scale:1.06;}
+.lam-prod:focus-visible,.lam-logo:focus-visible{outline:2px solid var(--sage);outline-offset:6px;border-radius:8px;}
+/* drop-in: JS adds .lam-anim when it can play, then .is-in when the banner is in view */
+.lam-anim:not(.is-in) .lam-prod,.lam-anim:not(.is-in) .lam-logo{opacity:0;}
+.lam-anim.is-in .lam-logo{animation:lamLogo .7s var(--ease-soft) both;}
+.lam-anim.is-in .lam-prod{animation:lamDrop .9s cubic-bezier(.3,.7,.4,1) var(--d,0s) both;}
+@keyframes lamLogo{from{opacity:0;scale:.94;}to{opacity:1;scale:1;}}
+@keyframes lamDrop{
+  0%{opacity:0;translate:0 -130vh;rotate:calc(var(--r) - 28deg);}
+  12%{opacity:1;}
+  62%{translate:0 3%;rotate:calc(var(--r) + 3deg);}
+  80%{translate:0 -2.5%;rotate:calc(var(--r) - 1deg);}
+  100%{opacity:1;translate:0 0;rotate:var(--r);}
+}
+.p-vitac{--x:7%;--y:6%;--h:56%;--r:-9deg;}
+.p-serra{--x:38%;--y:-8%;--h:46%;--r:6deg;}
+.p-haplus{--x:86%;--y:8%;--h:55%;--r:10deg;}
+.p-helase{--x:17%;--y:50%;--h:52%;--r:-72deg;--z:3;}
+.p-clarity{--x:75%;--y:50%;--h:50%;--r:70deg;--z:3;}
+@media (max-width:760px){
+  .lam-banner{padding:40px 0;}
+  .lam-stage{aspect-ratio:1/0.78;}
+  .lam-logo{width:86%;}
+  .p-haplus,.p-clarity{display:none;}
+  .p-vitac{--x:6%;--y:2%;--h:40%;--r:-10deg;}
+  .p-serra{--x:66%;--y:0%;--h:38%;--r:9deg;}
+  .p-helase{--x:38%;--y:56%;--h:40%;--r:-76deg;}
+}
+@media (prefers-reduced-motion:reduce){ .lam-prod{transition:none;} .lam-prod:hover{scale:1;} }
