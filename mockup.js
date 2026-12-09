@@ -440,7 +440,7 @@ function renderShop(el) {
       '<img class="shop-hero-bg" src="images/shop/homecare-hero-wide.jpg" alt="" aria-hidden="true" />' +
       '<div class="wrap">' +
       '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Shop Homecare</span></nav>' +
-      '<div class="shop-hero-media"><img src="images/shop/homecare-hero-portrait.jpg" alt="Woman holding a tube of Lamelle Helase 50 sun cream" width="1000" height="1250" /></div>' +
+      '<div class="shop-hero-media"><picture><source media="(orientation: landscape) and (max-width: 1100px)" srcset="images/shop/homecare-hero-wide.jpg" width="2400" height="1029" /><img src="images/shop/homecare-hero-portrait.jpg" alt="Woman holding a tube of Lamelle Helase 50 sun cream" width="1000" height="1250" /></picture></div>' +
       '<div class="shop-head"><div class="eyebrow">Homecare</div><h1>Professional skincare, tailored to your skin</h1>' +
       '<p class="lead">Discover a carefully selected range of Lamelle skincare products, professionally recommended by Michelle to support your skin\'s individual needs. Find the right products for your skin and enjoy the convenience of ordering online, with delivery straight to your door.</p>' +
       '<div class="hero-actions"><a class="btn btn-primary" href="#products">Browse products</a><a class="btn btn-secondary" href="' + wa('Hi Michelle, can you help me choose a homecare routine for my skin?') + '" target="_blank" rel="noopener">Help me choose</a></div></div>' +
