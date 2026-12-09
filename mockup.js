@@ -403,7 +403,7 @@ function renderTreatment(el) {
         ? '<div class="eyebrow">What to expect</div><h2 class="section-title">' + t.benefitsTitle + '</h2>'
         : '<div class="eyebrow">Benefits</div><h2 class="section-title">What you can expect from ' + t.name.replace('Gel / Cutex ', 'a ') + '</h2>') +
       (t.benefitsIntro ? '<p class="section-desc">' + t.benefitsIntro + '</p>' : '') + '</div>' +
-      '<div class="ben-grid' + (t.benefits.length === 4 ? ' b4' : '') + '">' + t.benefits.map(function (b, i) { return '<div class="ben why-item"><div><div class="n">0' + (i + 1) + '</div><h3>' + b[0] + '</h3><p>' + b[1] + '</p></div></div>'; }).join('') + '</div></div></section>' +
+      '<div class="ben-grid' + (t.benefits.length === 4 ? ' b4' : '') + '">' + t.benefits.map(function (b) { return '<div class="ben why-item"><div><h3>' + b[0] + '</h3><p>' + b[1] + '</p></div></div>'; }).join('') + '</div></div></section>' +
 
     '<section><div class="wrap"><div class="section-head"><div class="eyebrow">Your appointment</div><h2 class="section-title">What happens on the day</h2></div>' +
       '<div class="steps' + (t.steps.length === 5 ? ' s5' : '') + '">' + t.steps.map(function (s) { return '<div class="step faq-item" style="border:none;padding-bottom:0"><h3>' + s[0] + '</h3>' + (s[1] ? '<p>' + s[1] + '</p>' : '') + '</div>'; }).join('') + '</div></div></section>' +
@@ -435,8 +435,12 @@ function renderTreatment(el) {
 function renderShop(el) {
   var filters = ['All', 'Pigmentation', 'Acne', 'Anti-ageing', 'Sensitive', 'Hydration'];
   el.innerHTML =
-    '<div class="page-hero" style="padding-bottom:56px"><div class="wrap">' +
+    '<div class="page-hero shop-hero">' +
+      /* AI-generated campaign image (KIE Nano Banana 3, fictional model, real Helase tube as reference) */
+      '<img class="shop-hero-bg" src="images/shop/homecare-hero-wide.jpg" alt="" aria-hidden="true" />' +
+      '<div class="wrap">' +
       '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Shop Homecare</span></nav>' +
+      '<div class="shop-hero-media"><img src="images/shop/homecare-hero-portrait.jpg" alt="Woman holding a tube of Lamelle Helase 50 sun cream" width="1000" height="1250" /></div>' +
       '<div class="shop-head"><div class="eyebrow">Homecare</div><h1>Professional skincare, tailored to your skin</h1>' +
       '<p class="lead">Discover a carefully selected range of Lamelle skincare products, professionally recommended by Michelle to support your skin\'s individual needs. Find the right products for your skin and enjoy the convenience of ordering online, with delivery straight to your door.</p>' +
       '<div class="hero-actions"><a class="btn btn-primary" href="#products">Browse products</a><a class="btn btn-secondary" href="' + wa('Hi Michelle, can you help me choose a homecare routine for my skin?') + '" target="_blank" rel="noopener">Help me choose</a></div></div>' +

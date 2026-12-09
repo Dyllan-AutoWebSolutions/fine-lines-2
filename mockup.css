@@ -44,8 +44,7 @@
 /* benefits grid */
 .ben-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
 .ben{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:26px 24px;}
-.ben .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;color:var(--gold);font-weight:600;}
-.ben h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;color:var(--forest);font-weight:600;margin:6px 0 6px;line-height:1.25;}
+.ben h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;color:var(--forest);font-weight:600;margin:0 0 6px;line-height:1.25;}
 .ben p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.55;}
 
 /* steps */
@@ -244,3 +243,22 @@ body.mk-clean .tbc{background:none;outline:none;padding:0;}
 .prod-img{background:#fff;}
 .prod-img img{width:100%;height:100%;object-fit:contain;display:block;box-sizing:border-box;padding-top:26px;}
 @media (max-width:760px){ .prod-img img{padding-top:34px;} }
+
+/* shop hero: campaign image (wide behind the text on desktop, portrait above the text below 1101px) */
+.shop-hero{position:relative;overflow:hidden;padding-bottom:56px;}
+.shop-hero-bg{display:none;}
+.shop-hero-media{border-radius:20px;overflow:hidden;aspect-ratio:4/5;max-width:440px;margin:22px auto 6px;box-shadow:0 30px 60px -40px rgba(43,54,39,0.45);}
+.shop-hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;}
+@media (max-width:760px){ .shop-hero-media{aspect-ratio:1/1;margin-top:18px;} .shop-hero-media img{object-position:50% 32%;} }
+@media (min-width:1101px){
+  .shop-hero{padding-bottom:0;}
+  .shop-hero-bg{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right 30%;}
+  .shop-hero::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,var(--cream) 0%,var(--cream) 24%,rgba(247,245,239,0.88) 38%,rgba(247,245,239,0) 56%);}
+  .shop-hero > .wrap{position:relative;z-index:2;min-height:clamp(540px,42vw,660px);display:flex;flex-direction:column;}
+  .shop-hero-media{display:none;}
+  .shop-hero .shop-head{text-align:left;margin:auto 0;max-width:500px;padding:40px 0 72px;}
+  .shop-hero .shop-head .lead{margin:0 0 26px;}
+  .shop-hero .shop-head .hero-actions{justify-content:flex-start;}
+}
+@media (min-width:1101px) and (max-width:1280px){ .shop-hero .shop-head{max-width:430px;} .shop-hero .shop-head h1{font-size:48px;} .shop-hero .shop-head .lead{font-size:15px;} }
