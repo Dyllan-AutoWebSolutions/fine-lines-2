@@ -217,7 +217,7 @@ var TREATMENTS = [
     hero: { src: 'images/services/facial-wax-tint-hero.jpg', alt: 'Michelle applying warm wax to shape a client’s eyebrow in the Fine Lines treatment room' },
     gallery: [
       { src: 'images/services/facial-wax-tint-1.jpg', alt: 'Michelle tinting a client’s eyelashes with under-eye pads in place' },
-      { src: 'images/services/facial-wax-tint-2.jpg', alt: 'Michelle tidying a freshly waxed eyebrow with tweezers and a spoolie', pos: '40% 50%' },
+      { src: 'images/services/facial-wax-tint-2.jpg', alt: 'Michelle tidying a freshly waxed eyebrow with tweezers and a spoolie', pos: '50% 50%' },
       { src: 'images/services/facial-wax-tint-3.jpg', alt: 'Brow tint being brushed onto a client’s eyebrow' },
       { src: 'images/services/facial-wax-tint-4.jpg', alt: 'A client smiling at her newly shaped and tinted brows in a hand mirror', pos: '45% 50%' }
     ],
